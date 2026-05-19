@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futuristic Phonebook</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="container">
+    <header>
+      <h1><i class="fa-solid fa-address-book"></i> <span id="typingHeader">PHONEBOOK</span><span class="cursor"></span></h1>
+      <p class="subtitle" id="subtitleText">futuristic contact command center</p>
+      <div class="stats-container">
+        <div class="stat-box">
+          <svg class="progress-ring" width="60" height="60">
+            <circle class="progress-ring__bg" stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+            <circle class="progress-ring__circle" stroke="var(--cyan)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+          </svg>
+          <div class="stat-content">
+            <div class="stat-value" id="totalContacts">0</div>
+            <div class="stat-label">SYSTEM LOGS</div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="grid">
+      <div class="glass-panel form-panel">
+        <h2 id="formTitle"><i class="fa-solid fa-user-plus"></i> New Contact</h2>
+        <form id="contactForm">
+          <input type="hidden" id="contactId">
+          <div class="input-group">
+            <label>FULL NAME</label>
+            <input type="text" id="name" required placeholder="Enter name">
+          </div>
+          <div class="input-group">
+            <label>PHONE NUMBER</label>
+            <input type="tel" id="phone" required placeholder="+91 1234567890">
+          </div>
+          <div class="input-group">
+            <label>EMAIL (optional)</label>
+            <input type="email" id="email" placeholder="example@gmail.com">
+          </div>
+          <div class="btn-group">
+            <button type="submit" id="saveBtn" class="glow-btn cyan">
+              <i class="fa-solid fa-floppy-disk"></i> SAVE
+            </button>
+            <button type="button" id="cancelBtn" class="glow-btn purple hidden">
+              <i class="fa-solid fa-xmark"></i> CANCEL
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="glass-panel list-panel">
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search contacts...">
+          </div>
+          <button id="sortBtn" class="glow-btn cyan small">
+            <i class="fa-solid fa-arrow-down-a-z"></i> <span id="sortLabel">A-Z</span>
+          </button>
+        </div>
+        <div id="contactsContainer" class="contacts-list">
+          <div class="empty-state">
+            <i class="fa-solid fa-user-group"></i>
+            <p>No contacts yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
